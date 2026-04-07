@@ -1,0 +1,66 @@
+[
+  {
+    "id": "f1a2b3c4-d5e6-7890-abcd-ef1234567801",
+    "position": 1,
+    "filepath": "src/pages/slides/Slide1Cover.tsx",
+    "title": "Обложка",
+    "description": "Титульная страница буклета с логотипом МАРМО СТЕЙК и премиальным фото стейка",
+    "speakerNotes": ""
+  },
+  {
+    "id": "f1a2b3c4-d5e6-7890-abcd-ef1234567805",
+    "position": 2,
+    "filepath": "src/pages/slides/SlideManifesto.tsx",
+    "title": "Манифест",
+    "description": "Введение: стейк — это традиция, точность и уважение к продукту",
+    "speakerNotes": ""
+  },
+  {
+    "id": "f1a2b3c4-d5e6-7890-abcd-ef1234567803",
+    "position": 3,
+    "filepath": "src/pages/slides/Slide2Journey.tsx",
+    "title": "Путь к тарелке",
+    "description": "6 этапов производства — от породы и откорма до гриля и подачи",
+    "speakerNotes": ""
+  },
+  {
+    "id": "f1a2b3c4-d5e6-7890-abcd-ef1234567806",
+    "position": 4,
+    "filepath": "src/pages/slides/SlideGlossary.tsx",
+    "title": "Язык стейк-хауса",
+    "description": "7 ключевых терминов: откорм, Wagyu, Black Angus, Signature, Matured, Vaca Vieja",
+    "speakerNotes": ""
+  },
+  {
+    "id": "f1a2b3c4-d5e6-7890-abcd-ef1234567807",
+    "position": 5,
+    "filepath": "src/pages/slides/SlideDoneness.tsx",
+    "title": "Степень прожарки",
+    "description": "5 уровней прожарки — от Rare до Well Done с температурами и описаниями",
+    "speakerNotes": ""
+  },
+  {
+    "id": "f1a2b3c4-d5e6-7890-abcd-ef1234567802",
+    "position": 6,
+    "filepath": "src/pages/slides/Slide2CowMap.tsx",
+    "title": "Анатомия отрубов",
+    "description": "Схема коровы с обозначением откуда берётся каждый отруб — рибай, тендерлойн, стриплойн, пиканья и другие",
+    "speakerNotes": ""
+  },
+  {
+    "id": "f1a2b3c4-d5e6-7890-abcd-ef1234567804",
+    "position": 7,
+    "filepath": "src/pages/slides/Slide4Culture.tsx",
+    "title": "Культура мяса",
+    "description": "Охлаждённое vs замороженное, сухая vs влажная выдержка",
+    "speakerNotes": ""
+  },
+  {
+    "id": "f1a2b3c4-d5e6-7890-abcd-ef1234567808",
+    "position": 8,
+    "filepath": "src/pages/slides/SlideContacts.tsx",
+    "title": "Контакты",
+    "description": "Финальный слайд с логотипом, сайтом и контактами МАРМО СТЕЙК",
+    "speakerNotes": ""
+  }
+]

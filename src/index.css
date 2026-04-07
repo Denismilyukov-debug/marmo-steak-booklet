@@ -1,0 +1,269 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-primary: var(--slide-primary);
+  --color-accent: var(--slide-accent);
+  --color-bg: var(--slide-bg);
+  --color-text: var(--slide-text);
+  --color-muted: var(--slide-muted);
+  --font-display: var(--font-display-family);
+  --font-body: var(--font-body-family);
+}
+
+:root {
+  --slide-primary: #C9A84C;
+  --slide-accent: #8B1A1A;
+  --slide-bg: #0A0705;
+  --slide-text: #F0EAD6;
+  --slide-muted: #7A6B5A;
+  --font-display-family: "Cormorant Garamond", Georgia, serif;
+  --font-body-family: "Inter", system-ui, sans-serif;
+  color-scheme: dark;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--slide-bg);
+  color: var(--slide-text);
+}
+
+.slide {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.slide-viewer {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ── Print page — A5 landscape + 2mm bleed ────────────────────── */
+/*
+  A5 landscape: 210 × 148 mm
+  With 2mm bleed on all sides: 214 × 152 mm
+  Aspect ratio 210:148 ≈ 16:9 → slides render at 1920×1080 natively.
+  Content safe area (no-bleed): inset 2mm from all edges.
+*/
+
+.print-root {
+  background: #1a1008;
+  min-height: 100vh;
+  padding: 16px 0 32px;
+}
+
+/* Ruler used to measure screen px per mm for scale calculation */
+.measure-1mm {
+  position: absolute;
+  visibility: hidden;
+  pointer-events: none;
+  width: 1mm;
+  height: 0;
+}
+
+/* One page = bleed box: 214 × 152 mm */
+.print-page-wrap {
+  overflow: hidden;
+  position: relative;
+  margin: 0 auto 12px;
+  background: #0A0705;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.8);
+}
+
+/* Bleed guide lines shown on screen only */
+.print-bleed-guide {
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+}
+
+/* Trim line (= cut line): inset 2mm from bleed box edge */
+.print-bleed-guide::before {
+  content: '';
+  position: absolute;
+  inset: 2mm;
+  border: 1px dashed rgba(201,168,76,0.75);
+  box-shadow: inset 0 0 0 0.5px rgba(201,168,76,0.2);
+}
+
+/* Corner crop marks — four L-shaped marks at trim corners */
+.print-bleed-guide::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    /* top-left corner */
+    linear-gradient(rgba(201,168,76,0.8), rgba(201,168,76,0.8)) 2mm 2mm / 1px 4mm no-repeat,
+    linear-gradient(rgba(201,168,76,0.8), rgba(201,168,76,0.8)) 2mm 2mm / 4mm 1px no-repeat,
+    /* top-right corner */
+    linear-gradient(rgba(201,168,76,0.8), rgba(201,168,76,0.8)) calc(100% - 2mm) 2mm / 1px 4mm no-repeat,
+    linear-gradient(rgba(201,168,76,0.8), rgba(201,168,76,0.8)) calc(100% - 6mm) 2mm / 4mm 1px no-repeat,
+    /* bottom-left corner */
+    linear-gradient(rgba(201,168,76,0.8), rgba(201,168,76,0.8)) 2mm calc(100% - 2mm) / 1px 4mm no-repeat,
+    linear-gradient(rgba(201,168,76,0.8), rgba(201,168,76,0.8)) 2mm calc(100% - 3mm) / 4mm 1px no-repeat,
+    /* bottom-right corner */
+    linear-gradient(rgba(201,168,76,0.8), rgba(201,168,76,0.8)) calc(100% - 2mm) calc(100% - 2mm) / 1px 4mm no-repeat,
+    linear-gradient(rgba(201,168,76,0.8), rgba(201,168,76,0.8)) calc(100% - 6mm) calc(100% - 3mm) / 4mm 1px no-repeat;
+}
+
+/* The actual slide rendered at 1920×1080, scaled down to fit 214×152mm */
+.print-slide-inner {
+  flex-shrink: 0;
+  width: 1920px;
+  height: 1080px;
+}
+
+/* Override viewport-based units inside the print wrapper so slides render correctly */
+.print-slide-inner .slide,
+.print-slide-inner [class*="w-screen"],
+.print-slide-inner [class*="h-screen"] {
+  width: 1920px !important;
+  height: 1080px !important;
+}
+
+/* vw/vh overrides via container — slides use vw/vh for font sizes */
+.print-slide-inner {
+  --print-vw: 19.2px;
+  --print-vh: 10.8px;
+}
+
+.print-instructions {
+  text-align: center;
+  padding: 28px 20px;
+  color: #F0EAD6;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.8;
+  border-top: 1px solid #3a2a1a;
+  margin-top: 16px;
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.print-instructions h3 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #C9A84C;
+  margin-bottom: 8px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.print-instructions ul {
+  text-align: left;
+  display: inline-block;
+  margin: 8px 0 16px;
+  padding-left: 18px;
+  color: #b0a090;
+}
+
+.print-instructions li {
+  margin-bottom: 4px;
+}
+
+.print-instructions strong {
+  color: #F0EAD6;
+}
+
+.print-instructions button {
+  margin-top: 4px;
+  padding: 11px 32px;
+  background: #C9A84C;
+  color: #0A0705;
+  border: none;
+  border-radius: 4px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-block;
+  letter-spacing: 0.02em;
+}
+
+.print-instructions button:hover {
+  background: #e0bc6a;
+}
+
+/* ── Screen-only: hide the direct-render print section ─────────── */
+.print-direct-root {
+  display: none;
+}
+
+/* ── @media print — direct React render, no iframes ─────────────
+   Page = bleed box 214 × 152 mm (A5 landscape + 2 mm bleed).
+   Before printing, JS sets html { width: 1920px } so
+   1 vw = 19.2 px and 1 vh = 10.8 px — matching the iframe viewport.
+   Chrome's print engine scales the 1920 px layout to fit 214 mm.
+────────────────────────────────────────────────────────────────── */
+@media print {
+  /*
+    Page = 1920×1080px so that 1vw = 19.2px and 1vh = 10.8px.
+    This matches the iframe viewport used in screen preview.
+    Every slide renders at exactly 1920×1080 — no squishing/clipping.
+    The PDF pages will be 1920×1080px (16:9).
+    Send the PDF to your typographer and ask them to print at the
+    desired paper size (e.g. A5 210×118mm keeping 16:9 ratio,
+    or bleed box 214×120mm). All backgrounds are designed to
+    extend to the slide edges — the bleed is built in.
+  */
+  @page {
+    size: 1920px 1080px;
+    margin: 0;
+  }
+
+  html {
+    width: 1920px !important;
+    height: 1080px !important;
+    overflow: hidden !important;
+    background: #0A0705 !important;
+  }
+
+  body, #root {
+    width: 1920px !important;
+    background: #0A0705 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Hide iframe-based screen preview */
+  .no-print-direct {
+    display: none !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  /* Show direct-render section */
+  .print-direct-root {
+    display: block !important;
+    background: #0A0705;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Each slide fills exactly one 1920×1080 page */
+  .print-direct-slide {
+    width: 1920px !important;
+    height: 1080px !important;
+    overflow: hidden;
+    position: relative;
+    page-break-after: always;
+    break-after: page;
+    margin: 0;
+    padding: 0;
+    background: #0A0705;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
